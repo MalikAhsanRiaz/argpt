@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MalikGPT — your own local AI chat</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;display:flex;flex-direction:column;height:100vh}
+header{padding:16px 20px;border-bottom:1px solid #22305e;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0}.sub{color:#9fb0d8;font-size:13px}
+select,input,textarea{background:#121c40;color:#e8ecf8;border:1px solid #2b3a7a;border-radius:10px;padding:9px 12px;font-size:14px}
+#chat{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:900px;width:100%;margin:0 auto}
+.msg{padding:12px 16px;border-radius:16px;max-width:85%;white-space:pre-wrap;line-height:1.5}
+.user{background:#7c3aed;align-self:flex-end}
+.ai{background:#16204a;align-self:flex-start}
+.err{background:#5b1120;align-self:flex-start}
+footer{padding:14px 20px;border-top:1px solid #22305e}
+.row{display:flex;gap:10px;max-width:900px;margin:0 auto}
+#q{flex:1;resize:none;height:48px}
+button{background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:0 22px;cursor:pointer;font-size:15px}
+button:disabled{opacity:.5}
+details{max-width:900px;margin:0 auto 10px;width:100%}
+#sys{width:100%;height:70px}
+</style></head><body>
+<header>
+  <div><h1>🤖 MalikGPT</h1><div class="sub">Your own AI chat — runs 100% on your PC via Ollama. No account, no tracking, works offline.</div></div>
+  <label>Model <select id="model">
+    <option>llama3.2</option><option>llama3.1</option><option>qwen2.5</option>
+    <option>mistral</option><option>phi3</option><option>gemma2</option>
+  </select></label>
+  <button onclick="clearChat()" style="padding:9px 14px">🗑 Clear</button>
+</header>
+<div id="chat">
+  <div class="msg ai">Assalam-o-Alaikum Malik! Main tumhara apna local AI hoon. Kuch bhi poochho — coding, cyber security, parhai, ya koi bhi sawal. Pehle ye check kar lo ke Ollama chal raha hai aur model download hai (ollama pull llama3.2).</div>
+</div>
+<footer>
+  <details><summary>⚙️ Personality / system prompt (apni marzi se badlo)</summary>
+    <textarea id="sys">You are MalikGPT, a helpful AI assistant. Answer clearly and directly. If the user writes in Roman Urdu, reply in Roman Urdu. If the user writes in English, reply in English.</textarea>
+  </details>
+  <div class="row">
+    <textarea id="q" placeholder="Apna sawal likho… (Enter = send, Shift+Enter = new line)"></textarea>
+    <button id="send" onclick="send()">Send</button>
+  </div>
+</footer>
+<script>
+const chat=document.getElementById('chat'),q=document.getElementById('q'),sendBtn=document.getElementById('send');
+let history=[];
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function clearChat(){history=[];chat.innerHTML='';add('Chat clear ho gayi. Naya sawal poochho!','ai')}
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+async function send(){
+  const text=q.value.trim();if(!text)return;
+  q.value='';add(text,'user');history.push({role:'user',content:text});
+  const bubble=add('…','ai');sendBtn.disabled=true;
+  try{
+    const res=await fetch('http://localhost:11434/api/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:document.getElementById('model').value,stream:true,
+        messages:[{role:'system',content:document.getElementById('sys').value},...history]})
+    });
+    if(!res.ok)throw new Error('Ollama ne jawab nahi diya (HTTP '+res.status+'). Model download hai? ollama pull '+document.getElementById('model').value);
+    const reader=res.body.getReader(),dec=new TextDecoder();let full='',buf='';
+    while(true){
+      const{done,value}=await reader.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});
+      const lines=buf.split('\n');buf=lines.pop();
+      for(const line of lines){if(!line.trim())continue;
+        const j=JSON.parse(line);full+=j.message?.content||'';
+        bubble.textContent=full;chat.scrollTop=chat.scrollHeight;}
+    }
+    history.push({role:'assistant',content:full});
+  }catch(e){
+    bubble.className='msg err';
+    bubble.textContent='⚠️ Ollama se connect nahi ho raha.\n\nCheck karo:\n1. Ollama install aur chal raha hai? (ollama.com/download)\n2. Model download hai? Command: ollama pull '+document.getElementById('model').value+'\n3. Agar browser block kare to Ollama ko is page ki ijazat do: OLLAMA_ORIGINS=* set karke Ollama restart karo.\n\nError: '+e.message;
+  }
+  sendBtn.disabled=false;q.focus();
+}
+</script></body></html>
