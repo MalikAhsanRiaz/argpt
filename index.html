@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RiazAI — your own local AI chat</title>
+<title>AR GPT — your own local AI chat</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;display:flex;flex-direction:column;height:100vh}
 header{padding:16px 20px;border-bottom:1px solid #22305e;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -20,7 +20,7 @@ details{max-width:900px;margin:0 auto 10px;width:100%}
 #sys{width:100%;height:70px}
 </style></head><body>
 <header>
-  <div><h1>🤖 RiazAI</h1><div class="sub">Your own AI chat — runs 100% on your PC via Ollama. No account, no tracking, works offline.</div></div>
+  <div><h1>🤖 AR GPT</h1><div class="sub">Your own AI chat — runs 100% on your PC via Ollama. No account, no tracking, works offline.</div></div>
   <label>Model <select id="model">
     <option>llama3.2</option><option>llama3.1</option><option>qwen2.5</option>
     <option>mistral</option><option>phi3</option><option>gemma2</option>
@@ -32,7 +32,7 @@ details{max-width:900px;margin:0 auto 10px;width:100%}
 </div>
 <footer>
   <details><summary>⚙️ Personality / system prompt (apni marzi se badlo)</summary>
-    <textarea id="sys">You are RiazAI, a helpful AI assistant. Answer clearly and directly. If the user writes in Roman Urdu, reply in Roman Urdu. If the user writes in English, reply in English.</textarea>
+    <textarea id="sys">You are AR GPT, a helpful AI assistant. Answer clearly and directly. If the user writes in Roman Urdu, reply in Roman Urdu. If the user writes in English, reply in English.</textarea>
   </details>
   <div class="row">
     <textarea id="q" placeholder="Apna sawal likho… (Enter = send, Shift+Enter = new line)"></textarea>
