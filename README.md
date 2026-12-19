@@ -1,5 +1,8 @@
 # 🤖 AR GPT
 
+![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black) ![License](https://img.shields.io/badge/License-MIT-green) ![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-red)
+
+
 **Your own ChatGPT-style AI chat that runs 100% on your PC.**
 
 No account, no subscription, no tracking — and it works offline. AR GPT is a
