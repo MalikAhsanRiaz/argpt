@@ -15,11 +15,11 @@ clean chat interface powered by a local open model through
 ### Windows
 1. Install Ollama from https://ollama.com/download and run the installer.
 2. Download this repo: green **Code** button → **Download ZIP**, then extract.
-   (Or: `git clone https://github.com/Malik-Ahsan-Riaz/argpt.git`)
+   (Or: `git clone https://github.com/MalikAhsanRiaz/argpt.git`)
 
 ### Kali / Linux
 1. Install Ollama: `curl -fsSL https://ollama.com/install.sh | sh`
-2. Clone: `git clone https://github.com/Malik-Ahsan-Riaz/argpt.git`
+2. Clone: `git clone https://github.com/MalikAhsanRiaz/argpt.git`
 2. Download a model:
    ```bash
    ollama pull llama3.2
