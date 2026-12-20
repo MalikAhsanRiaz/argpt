@@ -5,7 +5,8 @@
 
 **Your own ChatGPT-style AI chat that runs 100% on your PC.**
 
-No account, no subscription, no tracking — and it works offline. AR GPT is a
+No account, no subscription, no tracking — model download ho jaye to phir
+internet ke baghair bhi chalta hai. AR GPT is a
 clean chat interface powered by a local open model through
 [Ollama](https://ollama.com). You choose the model, you set the personality
 (system prompt), and your conversations never leave your computer.
@@ -14,7 +15,7 @@ clean chat interface powered by a local open model through
 
 ![AR GPT chat interface](docs/gui.png)
 
-Roman Urdu mein bhi baat kar sakte ho, jawab bhi Roman Urdu mein ata hai. Sab kuch tumhare apne PC par chalta hai.
+Page khulte hi ye screen ati hai. Model oopar se select karo, sawal likho, jawab streaming mein ata hai. Roman Urdu mein likho to jawab bhi Roman Urdu mein ata hai.
 
 ## Installation
 
@@ -61,24 +62,45 @@ ye wali `index.html` file. Python ki zaroorat nahi hai.
 
 ### Agar browser connect na kare
 
-Kabhi kabhi browser local page ko Ollama se baat nahi karne deta.
-Us surat mein environment variable `OLLAMA_ORIGINS=*` set karke
-Ollama restart kar do, phir page refresh karo.
+Pehle check karo Ollama chal raha hai ya nahi: browser mein
+`http://localhost:11434` kholo, "Ollama is running" ana chahiye. Na aye to
+Ollama app dobara kholo, ya terminal mein `ollama serve` chalao.
+`ollama list` se pata chalega konsa model download hai.
+
+`index.html` ko file se kholne par aam tor par koi extra setting nahi
+chahiye, Ollama `file://` pages ko pehle se ijazat deta hai. Phir bhi
+browser block kare to `OLLAMA_ORIGINS` set karke Ollama restart karo:
+
+- **Windows:** system tray se Ollama band karo (Quit). Start mein
+  "environment variables" likho, **Edit environment variables for your
+  account** kholo, naya variable banao: naam `OLLAMA_ORIGINS`, value `*`.
+  Phir Ollama dobara kholo aur page refresh karo.
+- **Kali / Linux:** ya to ek dafa terminal se chalao
+  `OLLAMA_ORIGINS="*" ollama serve`, ya service ke liye
+  `sudo systemctl edit ollama` mein ye line add karo:
+  `Environment="OLLAMA_ORIGINS=*"`, phir
+  `sudo systemctl daemon-reload && sudo systemctl restart ollama`.
+
+Note: `*` ka matlab hai har website tumhare local Ollama se baat kar sakti
+hai. Kaam ho jaye to ye setting hata dena behtar hai.
 
 ### Usage
 
-- Oopar walay menu se model badal sakte ho, jo model Ollama mein pull
-  kiya hoga wo chalega.
+- Oopar walay menu mein wo models atay hain jo Ollama mein pull kiye
+  hue hain (page khulte hi list khud load ho jati hai). Ollama band ho to
+  menu mein aam models ke naam nazar ayengay, lekin chat tabhi chalegi jab
+  Ollama chal raha ho aur wo model download ho.
 - System prompt edit karke AI ki personality aur language badal sakte ho.
   Default mein Roman Urdu likho to jawab bhi Roman Urdu mein ata hai.
 - Clear chat button se nayi guftagu shuru ho jati hai.
-- Internet band ho tab bhi chalta hai, kyunke model tumhare PC par hai.
+- Model ek dafa download ho jaye to internet band ho tab bhi chalta hai,
+  kyunke model tumhare PC par hai. Download ke liye internet chahiye.
 
 ## Features
 
 - Streaming answers, ChatGPT-style
-- Model picker (llama3.2, llama3.1, qwen2.5, mistral, phi3, gemma2 — any
-  model you pull with Ollama works)
+- Model picker jo Ollama se tumhare pull kiye hue models ki list khud
+  le ata hai (`/api/tags`), koi bhi pull kiya hua model chalega
 - Editable system prompt: change the AI's personality, language and style
   (default: replies in Roman Urdu when you write Roman Urdu)
 - Conversation memory within the session, clear-chat button
