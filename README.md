@@ -10,24 +10,69 @@ clean chat interface powered by a local open model through
 [Ollama](https://ollama.com). You choose the model, you set the personality
 (system prompt), and your conversations never leave your computer.
 
+## Screenshots
+
+![AR GPT chat interface](docs/gui.png)
+
+Roman Urdu mein bhi baat kar sakte ho, jawab bhi Roman Urdu mein ata hai. Sab kuch tumhare apne PC par chalta hai.
+
 ## Installation
 
+AR GPT ke liye do cheezen chahiye: **Ollama** (jo model chalata hai) aur
+ye wali `index.html` file. Python ki zaroorat nahi hai.
+
 ### Windows
-1. Install Ollama from https://ollama.com/download and run the installer.
-2. Download this repo: green **Code** button → **Download ZIP**, then extract.
-   (Or: `git clone https://github.com/MalikAhsanRiaz/argpt.git`)
+
+1. [ollama.com/download](https://ollama.com/download) se Ollama install karo.
+   Install honay ke baad wo khud background mein chal jata hai.
+2. Command Prompt kholo (Start mein `cmd` likho) aur model download karo.
+   Pehli dafa taqreeban 2 GB download hoga:
+
+   ```bat
+   ollama pull llama3.2
+   ```
+
+3. Is page par green **Code** button, phir **Download ZIP**. ZIP extract kar lo.
+4. Extract kiye hue folder mein `index.html` double-click karo.
+   Browser mein AR GPT khul jayega, model select karke chat shuru kar do.
 
 ### Kali / Linux
-1. Install Ollama: `curl -fsSL https://ollama.com/install.sh | sh`
-2. Clone: `git clone https://github.com/MalikAhsanRiaz/argpt.git`
-2. Download a model:
+
+1. Ollama install karo:
+
+   ```bash
+   curl -fsSL https://ollama.com/install.sh | sh
+   ```
+
+2. Model download karo:
+
    ```bash
    ollama pull llama3.2
    ```
-3. Open `index.html` in your browser and start chatting.
 
-If the browser blocks the connection, allow local pages to talk to Ollama:
-set environment variable `OLLAMA_ORIGINS=*` and restart Ollama.
+3. Project clone karo:
+
+   ```bash
+   git clone https://github.com/MalikAhsanRiaz/argpt.git
+   cd argpt
+   ```
+
+4. `index.html` browser mein kholo aur chat shuru kar do.
+
+### Agar browser connect na kare
+
+Kabhi kabhi browser local page ko Ollama se baat nahi karne deta.
+Us surat mein environment variable `OLLAMA_ORIGINS=*` set karke
+Ollama restart kar do, phir page refresh karo.
+
+### Usage
+
+- Oopar walay menu se model badal sakte ho, jo model Ollama mein pull
+  kiya hoga wo chalega.
+- System prompt edit karke AI ki personality aur language badal sakte ho.
+  Default mein Roman Urdu likho to jawab bhi Roman Urdu mein ata hai.
+- Clear chat button se nayi guftagu shuru ho jati hai.
+- Internet band ho tab bhi chalta hai, kyunke model tumhare PC par hai.
 
 ## Features
 
